@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weather Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <!-- <img src="images/storm.png" class="navbar-logo-img animated-logo" alt="Animated Weather Icon"> -->
+            <span>Weather</span>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="search-container">
+            <div class="glass-box search-box">
+                <!-- <p id="errorMsg" style="color: #ff4d4d; display: none; margin-bottom: 15px; font-size: 0.8rem;">
+                    <i class="fa-solid fa-circle-exclamation"></i> Oops! City not found.
+                </p> -->
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="cityInput" placeholder="Search city" spellcheck="false">
+                <button id="searchBtn">Search</button>
+            </div>
+            <!-- <p id="errorMsg" style="color: #ff4d4d; display: none; margin-bottom: 15px; font-size: 0.8rem;">
+                <i class="fa-solid fa-circle-exclamation"></i> Oops! City not found.
+            </p> -->
+        </div>
+        <p id="errorMsg" style="color: #ff4d4d; display: none; margin-bottom: 15px; font-size: 0.8rem;">
+            <i class="fa-solid fa-circle-exclamation"></i> Oops! City not found.
+        </p>
+        <p id="emptyMsg" style="color: #ff4d4d; display: none; margin-top: 10px; font-size: 0.9rem; text-align: center; width: 100%;">
+            <i class="fa-solid fa-circle-exclamation"></i> Please enter a city name.
+        </p>
+        <section class="recent-section hidden" id="recentSection">
+            <div class="recent-header">
+                <p class="section-label">Recent Searches</p>
+                <button class="clear-btn" id="clearRecentsBtn">Clear</button>
+            </div>
+            <div class="recent-tags" id="recentTags"></div>
+        </section>
+
+        <!-- <section class="forecast-section hidden" id="forecastSection"> -->
+            <!-- <p class="section-label" style="margin-top: 20px; text-align: left; font-size: 0.9rem; color: #3b82f6;">5-Day Forecast</p> -->
+        <!-- <div class="forecast-strip" id="forecastStrip"></div>
+        </section>  -->
+
+        <div class="glass-box home-state" id="homeState">
+            <i class="fa-solid fa-cloud-sun main-icon"></i>
+            <h1>Weather Dashboard</h1>
+            <p>Search any city to get real-time weather</p>
+            <div class="suggestions">
+                <button class="tag" onclick="quickSearch('Gujrat')">Gujrat</button>
+                <button class="tag" onclick="quickSearch('Kolkata')">Kolkata</button>
+                <button class="tag" onclick="quickSearch('London')">London</button>
+            </div>
+        </div>
+
+        <div class="glass-box weather-card" id="weatherCard">
+            <div class="card-header">
+                <h2 id="cityName"><i class="fa-solid fa-location-dot"></i> --</h2>
+                <p id="dateTime">--</p>
+            </div>
+            <div class="main-info">
+                <img src="images/clear.png" id="weatherIcon" class="weather-img">
+                <div class="temp-box">
+                    <h1 id="temp">--°C</h1>
+                    <p id="condition">--</p>
+                </div>
+            </div>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div>
+                        <p id="humidity">--%</p>
+                        <span>Humidity</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-wind"></i>
+                    <div>
+                        <p id="wind">-- km/h</p>
+                        <span>Wind Speed</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-sun"></i>
+                    <div>
+                        <p id="sunrise">--</p>
+                        <span>Sunrise</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-moon"></i>
+                    <div>
+                        <p id="sunset">--</p>
+                        <span>Sunset</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-temperature-three-quarters"></i>
+                    <div>
+                        <p id="feelsLike">--°C</p>
+                        <span>Feels Like</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-eye"></i>
+                    <div>
+                        <p id="visibility">--km</p>
+                        <span>Visibility</span>
+                    </div>
+                </div>
+
+            </div>
+        </div> <section class="forecast-section hidden" id="forecastSection" style="margin-top: 20px;">
+             <h3 id="forecastTitle" style="display: none; text-align: left; font-size: 1rem; margin-bottom: 10px">5-Day Forecast</h3> 
+            <div class="forecast-strip" id="forecastStrip"></div>
+        </section>
+
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
